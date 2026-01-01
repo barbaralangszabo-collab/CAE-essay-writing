@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cambridge C1 Advanced – Essay Writing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f1fbf9;
+  --card:#ffffff;
+
+  --primary:#0f2a44;
+  --primary-strong:#2563eb;
+  --primary-soft:#e6f0fb;
+
+  --accent:#0f766e;
+  --accent-soft:#e6fffa;
+
+  --border:#cfe8e3;
+  --text:#0b1f33;
+  --muted:#4b6b7a;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  background:linear-gradient(90deg,var(--primary),var(--primary-strong));
+  color:#fff;
+  padding:28px;
+}
+header h1{
+  margin:0;
+  font-size:34px;
+  font-weight:900;
+}
+header .sub{
+  margin-top:10px;
+  font-weight:600;
+}
+
+/* LAYOUT */
+main{
+  max-width:1500px;
+  margin:26px auto;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:460px 1fr;
+  gap:26px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:22px;
+}
+
+/* INFO BOXES */
+.about-box,
+.how-box{
+  background:var(--primary-soft);
+  border-left:10px solid var(--primary);
+  border-radius:22px;
+  padding:16px 18px;
+  margin-bottom:22px;
+  font-weight:600;
+  line-height:1.6;
+}
+.how-box h3{
+  margin-top:0;
+  color:var(--primary);
+}
+
+/* CONTROLS */
+select{
+  width:100%;
+  padding:14px 18px;
+  font-size:18px;
+  border-radius:16px;
+  border:2px solid var(--primary);
+  margin-bottom:18px;
+}
+.reset-phrases{
+  width:100%;
+  padding:12px 18px;
+  border-radius:16px;
+  border:2px solid var(--accent);
+  background:var(--accent-soft);
+  font-weight:900;
+  cursor:pointer;
+  margin-bottom:18px;
+}
+
+/* TIMER */
+.timer-box{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:18px;
+}
+.timer{
+  font-weight:900;
+  font-size:18px;
+  color:var(--primary);
+}
+button.control{
+  padding:10px 18px;
+  border-radius:16px;
+  border:2px solid var(--accent);
+  background:var(--accent-soft);
+  font-weight:900;
+  cursor:pointer;
+}
+
+/* PHRASES */
+details{
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--primary-soft);
+  margin-bottom:14px;
+}
+summary{
+  padding:14px 18px;
+  font-weight:900;
+  font-size:17px;
+  cursor:pointer;
+  color:var(--primary);
+}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:" ▾";}
+details[open] summary::after{content:" ▴";}
+
+.phrases{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:16px;
+  border-top:1px solid var(--border);
+}
+.phrases button{
+  padding:8px 16px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+.phrases button:hover{background:var(--accent-soft);}
+.phrases button:disabled{
+  background:#e5e7eb;
+  color:#64748b;
+  cursor:not-allowed;
+}
+
+/* RIGHT */
+.structure-box{
+  background:var(--accent-soft);
+  border-left:8px solid var(--accent);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:22px;
+}
+.checklist{
+  border:1px solid var(--border);
+  border-radius:20px;
+  margin-bottom:22px;
+}
+.checklist .top{
+  background:var(--primary);
+  color:#fff;
+  padding:14px 18px;
+  font-weight:900;
+}
+.checklist .body{
+  padding:16px 22px;
+}
+
+.task-box{
+  background:linear-gradient(90deg,var(--primary-strong),#3b82f6);
+  color:#fff;
+  border-radius:22px;
+  padding:22px;
+  margin-bottom:18px;
+}
+
+textarea{
+  width:100%;
+  min-height:720px;
+  padding:22px;
+  font-size:20px;
+  line-height:1.65;
+  border-radius:20px;
+  border:1px solid var(--border);
+}
+textarea.flash{background:var(--accent-soft);}
+
+.stats{
+  display:flex;
+  gap:24px;
+  font-size:18px;
+  margin-top:14px;
+}
+.encouragement{
+  margin-top:20px;
+  font-weight:900;
+  color:var(--accent);
+  font-size:20px;
+}
+
+@media(max-width:1100px){
+  main{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cambridge C1 Advanced – Essay Writing</h1>
+  <div class="sub">
+    Discuss two points, add one idea of your own, and evaluate importance (220–260 words).
+  </div>
+</header>
+
+<main>
+
+<!-- LEFT -->
+<section class="card">
+
+<div class="about-box">
+Practise an <strong>exam-style C1 Advanced essay</strong> using clear structure and academic language.
+</div>
+
+<div class="how-box">
+<h3>How this application works</h3>
+<ul>
+<li>Select a topic.</li>
+<li>Read the exam task carefully.</li>
+<li>Click useful phrases to insert them automatically.</li>
+<li>Each phrase can be used once.</li>
+<li>Use the timer to practise under exam conditions.</li>
+<li>Aim for 220–260 words.</li>
+</ul>
+</div>
+
+<h2>Choose a Topic</h2>
+<select id="topicSelect"></select>
+
+<div class="timer-box">
+<span class="timer">⏱ <span id="time">00:00</span></span>
+<button class="control" id="startBtn">Start</button>
+<button class="control" id="resetBtn">Reset</button>
+</div>
+
+<h2>Useful language</h2>
+<button id="resetPhrasesBtn" class="reset-phrases">Reset useful phrases</button>
+
+<!-- OPENING -->
+<details open><summary>Opening the essay</summary><div class="phrases">
+<button data-phrase="There is ongoing debate about ">There is ongoing debate about…</button>
+<button data-phrase="In recent years, attention has increasingly focused on ">In recent years, attention has increasingly focused on…</button>
+<button data-phrase="The issue of ___ has become increasingly significant. ">The issue of ___ has become increasingly significant.</button>
+<button data-phrase="This essay examines the extent to which ">This essay examines the extent to which…</button>
+<button data-phrase="Several factors influence the way ">Several factors influence the way…</button>
+<button data-phrase="A useful starting point is to consider ">A useful starting point is to consider…</button>
+</div></details>
+
+<!-- DEVELOPING -->
+<details><summary>Developing ideas</summary><div class="phrases">
+<button data-phrase="One important consideration is ">One important consideration is…</button>
+<button data-phrase="A further factor worth considering is ">A further factor worth considering is…</button>
+<button data-phrase="This aspect plays a key role because ">This aspect plays a key role because…</button>
+<button data-phrase="This is particularly relevant in situations where ">This is particularly relevant in situations where…</button>
+<button data-phrase="From a broader perspective, ">From a broader perspective,…</button>
+<button data-phrase="In practical terms, this means that ">In practical terms, this means that…</button>
+</div></details>
+
+<!-- EXAMPLES -->
+<details><summary>Examples</summary><div class="phrases">
+<button data-phrase="For example, ">For example,…</button>
+<button data-phrase="This can be seen when ">This can be seen when…</button>
+<button data-phrase="A clear illustration of this is ">A clear illustration of this is…</button>
+<button data-phrase="This is particularly evident in ">This is particularly evident in…</button>
+<button data-phrase="A typical situation involves ">A typical situation involves…</button>
+<button data-phrase="Such cases are common in ">Such cases are common in…</button>
+</div></details>
+
+<!-- OWN IDEA -->
+<details><summary>Adding your own idea</summary><div class="phrases">
+<button data-phrase="Another aspect that deserves attention is ">Another aspect that deserves attention is…</button>
+<button data-phrase="Beyond these points, it is also important to consider ">Beyond these points, it is also important to consider…</button>
+<button data-phrase="An additional issue is ">An additional issue is…</button>
+<button data-phrase="One factor that is often overlooked is ">One factor that is often overlooked is…</button>
+<button data-phrase="This perspective highlights the importance of ">This perspective highlights the importance of…</button>
+<button data-phrase="This becomes particularly significant when ">This becomes particularly significant when…</button>
+</div></details>
+
+<!-- EVALUATION -->
+<details><summary>Weighing importance</summary><div class="phrases">
+<button data-phrase="While both points are valid, ">While both points are valid,…</button>
+<button data-phrase="However, this tends to be more significant because ">This tends to be more significant because…</button>
+<button data-phrase="This has a wider impact since ">This has a wider impact since…</button>
+<button data-phrase="In the long term, ">In the long term,…</button>
+<button data-phrase="Taken together, these points suggest that ">Taken together, these points suggest that…</button>
+<button data-phrase="On balance, the stronger argument is that ">On balance, the stronger argument is that…</button>
+</div></details>
+
+<!-- LINKING -->
+<details><summary>Linking & contrast</summary><div class="phrases">
+<button data-phrase="However, ">However,…</button>
+<button data-phrase="In contrast, ">In contrast,…</button>
+<button data-phrase="At the same time, ">At the same time,…</button>
+<button data-phrase="As a result, ">As a result,…</button>
+<button data-phrase="For this reason, ">For this reason,…</button>
+<button data-phrase="That said, ">That said,…</button>
+</div></details>
+
+<!-- CONCLUSION -->
+<details><summary>Concluding</summary><div class="phrases">
+<button data-phrase="In conclusion, ">In conclusion,…</button>
+<button data-phrase="To sum up, ">To sum up,…</button>
+<button data-phrase="Overall, it is clear that ">Overall, it is clear that…</button>
+<button data-phrase="Taking everything into account, ">Taking everything into account,…</button>
+<button data-phrase="Ultimately, the most important factor is ">Ultimately, the most important factor is…</button>
+<button data-phrase="For these reasons, ">For these reasons,…</button>
+</div></details>
+
+</section>
+
+<!-- RIGHT -->
+<section class="card">
+
+<div class="structure-box">
+<strong>Suggested structure</strong>
+<ul>
+<li>Introduction</li>
+<li>Point 1</li>
+<li>Point 2</li>
+<li>Your own idea</li>
+<li>Conclusion (evaluation)</li>
+</ul>
+</div>
+
+<div class="checklist">
+<div class="top">C1 checklist</div>
+<div class="body">
+<ul>
+<li>Two task points discussed</li>
+<li>One original idea included</li>
+<li>Formal academic style</li>
+<li>Clear evaluation of importance</li>
+</ul>
+</div>
+</div>
+
+<div class="task-box">
+<strong>Exam Task</strong>
+<div id="taskText"></div>
+</div>
+
+<textarea id="essay" placeholder="Write your essay here. Leave a blank line between paragraphs."></textarea>
+
+<div class="stats">
+<div><strong>Words:</strong> <span id="wordCount">0</span></div>
+<div><strong>Paragraphs:</strong> <span id="paraCount">0</span></div>
+</div>
+
+<div class="encouragement">
+Focus on clarity and task fulfilment before complexity.
+</div>
+
+</section>
+
+</main>
+
+<script>
+const topics=[
+"Education – Online learning","Health – Exercise habits","Technology – Work-life balance",
+"Work – Job satisfaction","Environment – Economic growth","Transport – Traffic congestion",
+"Media – Freedom vs control","Community – City vs small town","Family – Parenting styles",
+"Economy – Technology & jobs","Education – Practical skills","Health – Mental well-being",
+"Society – Volunteering","Technology – Social media","Government – Public spending"
+];
+
+const tasks=topics.map(t=>`
+Write an essay discussing the topic of ${t.toLowerCase()}.
+Discuss two relevant points and add one idea of your own.
+Explain which point is most important.
+`);
+
+const select=document.getElementById("topicSelect");
+const taskText=document.getElementById("taskText");
+const essay=document.getElementById("essay");
+const wordCount=document.getElementById("wordCount");
+const paraCount=document.getElementById("paraCount");
+
+topics.forEach((t,i)=>{
+  const o=document.createElement("option");
+  o.value=i;
+  o.textContent=(i+1)+". "+t;
+  select.appendChild(o);
+});
+function renderTask(){taskText.textContent=tasks[select.value];}
+select.onchange=renderTask;
+renderTask();
+
+essay.oninput=()=>{
+  const t=essay.value.trim();
+  wordCount.textContent=t?t.split(/\s+/).length:0;
+  paraCount.textContent=t?t.split(/\n\s*\n/).filter(p=>p.trim()).length:0;
+};
+
+/* Phrase insertion */
+document.querySelectorAll(".phrases button").forEach(btn=>{
+  btn.onclick=()=>{
+    essay.value+=btn.dataset.phrase;
+    btn.disabled=true;
+    essay.classList.add("flash");
+    setTimeout(()=>essay.classList.remove("flash"),200);
+    essay.focus();
+  };
+});
+document.getElementById("resetPhrasesBtn").onclick=()=>{
+  document.querySelectorAll(".phrases button").forEach(b=>b.disabled=false);
+};
+
+/* TIMER */
+let sec=0,timer=null;
+const timeEl=document.getElementById("time");
+function renderTime(){
+  timeEl.textContent=
+    String(Math.floor(sec/60)).padStart(2,"0")+":"+
+    String(sec%60).padStart(2,"0");
+}
+document.getElementById("startBtn").onclick=()=>{
+  if(timer)return;
+  timer=setInterval(()=>{sec++;renderTime();},1000);
+};
+document.getElementById("resetBtn").onclick=()=>{
+  clearInterval(timer);
+  timer=null;
+  sec=0;
+  renderTime();
+};
+renderTime();
+</script>
+
+</body>
+</html>
